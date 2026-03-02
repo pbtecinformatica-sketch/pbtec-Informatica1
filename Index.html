@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>PBTEC-Informática</title>
+<script src="https://js.stripe.com/v3/"></script>
+
+<style>
+
+/* ===== GENERAL ===== */
+
+body{
+    background:#0a0a0a;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+    margin:0;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:25px;
+}
+
+/* ===== HEADER ===== */
+
+header{
+    background:#111;
+    padding:25px;
+}
+
+/* ===== LOGO ===== */
+
+.logo-box{
+    margin:25px 0;
+}
+
+.logo-box img{
+    max-width:180px;
+    border-radius:12px;
+}
+
+/* ===== SELECTS Y BOTONES ===== */
+
+select,button{
+    width:100%;
+    padding:14px;
+    margin-top:12px;
+    font-size:16px;
+}
+
+button{
+    background:#00ff88;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#00cc6a;
+}
+
+/* ===== PRODUCTOS ===== */
+
+.product{
+    background:#181818;
+    padding:25px;
+    border-radius:15px;
+    margin-top:35px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+
+<header>
+<h1>PBTEC-Informática</h1>
+<p>PCs Gaming en 3</p>
+</header>
+
+<div class="container">
+
+<!-- ===== LOGO EMPRESA ===== -->
+
+<div class="logo-box">
+<h2>Logo de la Empresa</h2>
+
+<!-- PON AQUÍ LA IMAGEN DEL LOGO -->
+<img src="logo.png" alt="PBTEC Logo">
+
+<p style="color:#aaa;font-size:14px;">
+Sube tu logo como <b>logo.png</b> en el mismo hosting.
+</p>
+
+</div>
+
+<!-- ===== CONFIGURADOR PC ACTIVADO ===== -->
+
+<h2>Configura tu PC Gaming</h2>
+
+<select id="cpu" onchange="calcular()">
+<option value="180">Ryzen 5 5600 - 180€</option>
+<option value="260">Ryzen 7 5700X - 260€</option>
+<option value="320">Intel i7 - 320€</option>
+</select>
+
+<select id="ram" onchange="calcular()">
+<option value="60">16GB RAM - 60€</option>
+<option value="110">32GB RAM - 110€</option>
+<option value="200">64GB RAM - 200€</option>
+</select>
+
+<select id="gpu" onchange="calcular()">
+<option value="300">RTX 4060 - 300€</option>
+<option value="450">RTX 4070 - 450€</option>
+<option value="600">RTX 4070 Ti - 600€</option>
+</select>
+
+<h2>Total: <span id="total">0</span> €</h2>
+
+<button onclick="pagar()">
+Encargar y Pagar
+</button>
+
+<p style="color:#888;font-size:14px;">
+El montaje comenzará tras la confirmación del pago.
+</p>
+
+<!-- ===== PCS MONTADOS ===== -->
+
+<h2>PC Gaming Montado</h2>
+
+<div class="product">
+
+<h3>PC Gaming / Workstation Potente</h3>
+
+<p>
+🔥 Xeon 14C / 28T  
+⚡ 32GB DDR4 ECC  
+🎮 RX 5700 XT 8GB  
+🚀 M2 SSD 250GB  
+<br><br>
+Rendimiento gaming y trabajo profesional.
+</p>
+
+<p><b>Precio: 0€ (Configurar en web)</b></p>
+
+<button onclick="pagarModelo(0)">
+Comprar
+</button>
+
+</div>
+
+</div>
+
+<!-- ===== SCRIPT ===== -->
+
+<script>
+
+function calcular(){
+
+let total =
+Number(cpu.value)+
+Number(ram.value)+
+Number(gpu.value);
+
+document.getElementById("total").innerText = total;
+}
+
+/* Stripe placeholder */
+
+function pagar(){
+alert("Checkout de Stripe se conectará aquí");
+}
+
+function pagarModelo(precio){
+alert("Stripe cobrará " + precio + "€");
+}
+
+calcular();
+
+</script>
+
+</body>
+</html>
